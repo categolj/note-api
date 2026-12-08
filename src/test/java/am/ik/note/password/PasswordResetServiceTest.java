@@ -53,9 +53,9 @@ class PasswordResetServiceTest {
 		final int count = this.passwordResetService.sendLink(passwordReset);
 		assertThat(count).isEqualTo(1);
 		assertThat(events).contains(PasswordResetLinkSendEvent.class)
-			.matching(PasswordResetLinkSendEvent::readerId, passwordReset.readerId())
-			.matching(PasswordResetLinkSendEvent::link, URI.create("https://ik.am/note/password_reset/" + resetId))
-			.matching(PasswordResetLinkSendEvent::expiry, passwordReset.expiry());
+			.matchingValue(PasswordResetLinkSendEvent::readerId, passwordReset.readerId())
+			.matchingValue(PasswordResetLinkSendEvent::link, URI.create("https://ik.am/note/password_reset/" + resetId))
+			.matchingValue(PasswordResetLinkSendEvent::expiry, passwordReset.expiry());
 	}
 
 	@Test
@@ -73,7 +73,7 @@ class PasswordResetServiceTest {
 		assertThat(readerPassword.readerId()).isEqualTo(ReaderId.valueOf("c872edeb-1d86-4c1a-81ac-895ace606ec4"));
 		assertThat(readerPassword.hashedPassword()).isEqualTo("{noop}newPassword");
 		assertThat(events).contains(PasswordResetCompletedEvent.class)
-			.matching(PasswordResetCompletedEvent::readerId, passwordReset.readerId());
+			.matchingValue(PasswordResetCompletedEvent::readerId, passwordReset.readerId());
 	}
 
 	@Test

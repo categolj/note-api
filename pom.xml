@@ -16,8 +16,8 @@
   <description>note-api</description>
   <properties>
     <java.version>17</java.version>
-    <datasource-micrometer.version>2.2.1</datasource-micrometer.version>
-    <spring-modulith.version>2.1.1</spring-modulith.version>
+    <datasource-micrometer.version>2.3.1</datasource-micrometer.version>
+    <spring-modulith.version>2.2.0</spring-modulith.version>
   </properties>
   <dependencies>
     <dependency>
@@ -143,7 +143,7 @@
     <dependency>
       <groupId>cc.jilt</groupId>
       <artifactId>jilt</artifactId>
-      <version>1.9.1</version>
+      <version>1.9.2</version>
       <scope>provided</scope> <!-- Jilt is not needed at runtime -->
     </dependency>
     <dependency>
@@ -252,7 +252,7 @@
       <plugin>
           <groupId>am.ik.maven</groupId>
           <artifactId>nullability-maven-plugin</artifactId>
-          <version>0.5.2</version>
+          <version>0.5.4</version>
           <extensions>true</extensions>
           <executions>
               <execution>
@@ -274,7 +274,7 @@
             <path>
               <groupId>cc.jilt</groupId>
               <artifactId>jilt</artifactId>
-              <version>1.9.1</version>
+              <version>1.9.2</version>
             </path>
           </annotationProcessorPaths>
         </configuration>
@@ -318,7 +318,7 @@
       <plugin>
         <groupId>io.spring.javaformat</groupId>
         <artifactId>spring-javaformat-maven-plugin</artifactId>
-        <version>0.0.47</version>
+        <version>0.0.48</version>
         <executions>
           <execution>
             <phase>validate</phase>

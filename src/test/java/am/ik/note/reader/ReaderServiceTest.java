@@ -60,10 +60,10 @@ class ReaderServiceTest {
 		assertThat(readerPassword.readerId()).isEqualTo(ReaderId.valueOf("b734fc36-9985-45c0-adf2-f799e8d641e9"));
 		assertThat(readerPassword.hashedPassword()).isEqualTo("{noop}password");
 		assertThat(events).contains(ActivationLinkSendEvent.class)
-			.matching(ActivationLinkSendEvent::email, "demo@example.com")
-			.matching(ActivationLinkSendEvent::link, URI.create(
+			.matchingValue(ActivationLinkSendEvent::email, "demo@example.com")
+			.matchingValue(ActivationLinkSendEvent::link, URI.create(
 					"https://ik.am/note/readers/b734fc36-9985-45c0-adf2-f799e8d641e9/activations/931f3d49-4f48-4214-bab3-c5b659b6b24c"))
-			.matching(ActivationLinkSendEvent::expiry, OffsetDateTime.parse("2022-12-09T06:38:31.343307Z"));
+			.matchingValue(ActivationLinkSendEvent::expiry, OffsetDateTime.parse("2022-12-09T06:38:31.343307Z"));
 	}
 
 	@Test
@@ -83,10 +83,10 @@ class ReaderServiceTest {
 		assertThat(readerPassword.readerId()).isEqualTo(ReaderId.valueOf("c872edeb-1d86-4c1a-81ac-895ace606ec4"));
 		assertThat(readerPassword.hashedPassword()).isEqualTo("{noop}password");
 		assertThat(events).contains(ActivationLinkSendEvent.class)
-			.matching(ActivationLinkSendEvent::email, "demo@example.com")
-			.matching(ActivationLinkSendEvent::link, URI.create(
+			.matchingValue(ActivationLinkSendEvent::email, "demo@example.com")
+			.matchingValue(ActivationLinkSendEvent::link, URI.create(
 					"https://ik.am/note/readers/c872edeb-1d86-4c1a-81ac-895ace606ec4/activations/b734fc36-9985-45c0-adf2-f799e8d641e9"))
-			.matching(ActivationLinkSendEvent::expiry, OffsetDateTime.parse("2022-12-09T06:38:31.343307Z"));
+			.matchingValue(ActivationLinkSendEvent::expiry, OffsetDateTime.parse("2022-12-09T06:38:31.343307Z"));
 	}
 
 	@Test
@@ -98,7 +98,7 @@ class ReaderServiceTest {
 		final ActivationLinkId activationLinkId = this.readerService.activate(activationLink);
 		assertThat(activationLinkId).isEqualTo(ActivationLinkId.valueOf("b734fc36-9985-45c0-adf2-f799e8d641e9"));
 		assertThat(events).contains(ReaderInitializeEvent.class)
-			.matching(ReaderInitializeEvent::readerId, ReaderId.valueOf("c872edeb-1d86-4c1a-81ac-895ace606ec4"));
+			.matchingValue(ReaderInitializeEvent::readerId, ReaderId.valueOf("c872edeb-1d86-4c1a-81ac-895ace606ec4"));
 	}
 
 	@Test
