@@ -11,6 +11,7 @@ import am.ik.note.content.NoteService.SubscriptionStatus;
 import am.ik.note.content.NoteSummary;
 import am.ik.note.reader.ReaderId;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,14 +43,14 @@ public class NoteController {
 
 	@GetMapping(path = "")
 	public ResponseEntity<List<NoteSummary>> getNotes(@AuthenticationPrincipal Jwt jwt) {
-		final ReaderId readerId = ReaderId.valueOf(jwt.getSubject());
+		final ReaderId readerId = ReaderId.valueOf(Objects.requireNonNull(jwt.getSubject()));
 		return ResponseEntity.ok(this.noteService.findAll(readerId).stream().map(NoteSummary::excludeNoteId).toList());
 	}
 
 	@GetMapping(path = "/{entryId:[0-9]+}")
 	public ResponseEntity<?> getNoteByEntryId(@PathVariable("entryId") Long entryId, @AuthenticationPrincipal Jwt jwt) {
 		try {
-			final ReaderId readerId = ReaderId.valueOf(jwt.getSubject());
+			final ReaderId readerId = ReaderId.valueOf(Objects.requireNonNull(jwt.getSubject()));
 			return ResponseEntity.of(this.noteService.findByEntryId(entryId, readerId).map(NoteDetails::excludeNoteId));
 		}
 		catch (NoteNotSubscribedException e) {
@@ -60,7 +61,7 @@ public class NoteController {
 	@GetMapping(path = "/{noteId:[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}}")
 	public ResponseEntity<?> getNoteByNoteId(@PathVariable("noteId") NoteId noteId, @AuthenticationPrincipal Jwt jwt) {
 		try {
-			final ReaderId readerId = ReaderId.valueOf(jwt.getSubject());
+			final ReaderId readerId = ReaderId.valueOf(Objects.requireNonNull(jwt.getSubject()));
 			return ResponseEntity.of(this.noteService.findByNoteId(noteId, readerId));
 		}
 		catch (NoteNotSubscribedException e) {
@@ -84,7 +85,7 @@ public class NoteController {
 	public ResponseEntity<SubscribeOutput> subscribe(@PathVariable("noteId") NoteId noteId,
 			@AuthenticationPrincipal Jwt jwt) {
 		return this.noteMapper.findByNoteId(noteId).map(note -> {
-			final ReaderId readerId = ReaderId.valueOf(jwt.getSubject());
+			final ReaderId readerId = ReaderId.valueOf(Objects.requireNonNull(jwt.getSubject()));
 			final SubscriptionStatus status = this.noteService.subscribe(noteId, readerId);
 			final Long entryId = note.entryId();
 			return ResponseEntity.ok(new SubscribeOutput(entryId, status.isAlreadySubscribed()));
