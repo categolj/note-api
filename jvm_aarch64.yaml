@@ -1,8 +1,8 @@
-image: ghcr.io/categolj/note-api@sha256:af0cded8e24e5e834e5f55e740a1e7a31bfc9bc244d4e2ded3f5a97001a4915a
-git_revision: 27d9a4b04aaba96e74525b8063babb5ae1ad275f
+image: ghcr.io/categolj/note-api@sha256:ecf74601bd4ede38924608e535e12d149fc5a183c45241802e3a8e475e8c2377
+git_revision: bbb7cc518143be6d557156c2521b53d2b93528d3
 deployment:
   image:
     repository: ghcr.io/categolj/note-api
-    digest: sha256:af0cded8e24e5e834e5f55e740a1e7a31bfc9bc244d4e2ded3f5a97001a4915a
+    digest: sha256:ecf74601bd4ede38924608e535e12d149fc5a183c45241802e3a8e475e8c2377
   podLabels:
-    github.com/revision: 27d9a4b04aaba96e74525b8063babb5ae1ad275f
+    github.com/revision: bbb7cc518143be6d557156c2521b53d2b93528d3
